@@ -6,7 +6,9 @@ services:
     # The app already builds and runs as a long-lived Node server.
     buildCommand: npm install && npm run build
     startCommand: npm run start
-    healthCheckPath: /
+    # Dedicated lightweight endpoint (see src/server.ts). Never depends on page
+    # rendering, so the deploy goes live as soon as the server is up.
+    healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
         value: "20"

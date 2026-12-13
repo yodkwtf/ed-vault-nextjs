@@ -33,6 +33,13 @@ const startServer = async () => {
 
   app.post('/api/webhook/stripe', webhookMiddleware, stripeWebhookHandler);
 
+  // Lightweight health check for the host (e.g. Render). Returns 200 with no
+  // rendering, DB access or self-fetch, so the deploy can go live independently
+  // of page logic. Registered before the Next.js catch-all below.
+  app.get('/healthz', (_req, res) => {
+    res.status(200).send('ok');
+  });
+
   const payload = await getPayloadClient({
     initOptions: {
       express: app,
@@ -43,7 +50,7 @@ const startServer = async () => {
   });
 
   if (process.env.NEXT_BUILD) {
-    app.listen(PORT, async () => {
+    app.listen(PORT, '0.0.0.0', async () => {
       payload.logger.info('Next.js is building for production');
 
       // @ts-expect-error
@@ -79,9 +86,11 @@ const startServer = async () => {
   nextApp.prepare().then(() => {
     payload.logger.info('Next.js is ready');
 
-    app.listen(PORT, async () => {
+    // Bind to 0.0.0.0 so hosts that probe IPv4 (e.g. Render) detect the open
+    // port. A bare app.listen(PORT) binds to IPv6 `::` and is missed.
+    app.listen(PORT, '0.0.0.0', async () => {
       payload.logger.info(
-        `Next.js App URL: ${process.env.NEXT_PUBLIC_SERVER_URL}`
+        `Server listening on 0.0.0.0:${PORT} - ${process.env.NEXT_PUBLIC_SERVER_URL}`
       );
     });
   });
