@@ -2,7 +2,7 @@
 
 EdVault is a full-stack online marketplace built with Next.js, designed for educators to share, sell, and purchase educational resources. Whether you're a teacher, instructor, or education professional, EdVault provides a platform to monetize your notes, solutions, books, and more.
 
-The app is deployed on Railway at [ed-vault.up.railway.app](https://ed-vault.up.railway.app/).
+The app is deployed on Render at [ed-vault.onrender.com](https://ed-vault.onrender.com/).
 
 ![EdVault](/public/cover.png)
 
@@ -76,7 +76,7 @@ The app is deployed on Railway at [ed-vault.up.railway.app](https://ed-vault.up.
 
 ## Deployment
 
-EdVault is optimized for deployment on [Railway](https://railway.app/). Connect your repository and follow the setup instructions provided by Railway. Ensure your environment variables are set in the Railway dashboard.
+EdVault is deployed on [Render](https://render.com/) as a Node web service. Connect your repository, use `npm run build` and `npm run start`, and set your environment variables in the Render dashboard. See [DEPLOY.md](DEPLOY.md) for the full step-by-step guide.
 
 ## Contact
 
