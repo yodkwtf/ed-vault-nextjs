@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import ImageWithFallback from '@/components/ImageWithFallback';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type SwiperType from 'swiper';
 import { Pagination } from 'swiper/modules';
@@ -84,7 +84,7 @@ const ImageSlider = ({ urls }: ImageSliderProps) => {
       >
         {urls.map((url, i) => (
           <SwiperSlide key={i} className="-z-10 h-full w-full relative">
-            <Image
+            <ImageWithFallback
               src={url}
               fill
               alt="Product Image"

@@ -8,6 +8,7 @@ import { cn, formatPrice } from '@/lib/utils';
 import { trpc } from '@/trpc/client';
 import { Check, CopyIcon, Loader2, X } from 'lucide-react';
 import Image from 'next/image';
+import ImageWithFallback from '@/components/ImageWithFallback';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -86,7 +87,7 @@ const Page = () => {
                     <div className="flex-shrink-0">
                       <div className="relative h-24 w-24">
                         {typeof image !== 'string' && image.url && (
-                          <Image
+                          <ImageWithFallback
                             src={image.url}
                             alt="product image"
                             fill

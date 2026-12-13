@@ -3,7 +3,7 @@ import { useCart } from '@/hooks/use-cart';
 import { formatPrice } from '@/lib/utils';
 import { Product } from '@/payload-types';
 import { ImageIcon, X } from 'lucide-react';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/ImageWithFallback';
 
 const CartItem = ({ product }: { product: Product }) => {
   const { image } = product.images[0];
@@ -21,7 +21,7 @@ const CartItem = ({ product }: { product: Product }) => {
         <div className="flex items-center space-x-4">
           <div className="relative aspect-square h-16 w-16 min-w-fit rounded overflow-hidden">
             {typeof image !== 'string' && image.url ? (
-              <Image
+              <ImageWithFallback
                 src={image.url}
                 alt={product.name}
                 fill

@@ -4,7 +4,7 @@ EdVault is a full-stack online marketplace built with Next.js, designed for educ
 
 The app is deployed on Railway at [ed-vault.up.railway.app](https://ed-vault.up.railway.app/).
 
-![EdVault](/public/thumbnail.jpg)
+![EdVault](/public/cover.png)
 
 ## Features
 

@@ -20,7 +20,7 @@ export default buildConfig({
     meta: {
       titleSuffix: ' - EdVault',
       favicon: '/favicon.ico',
-      ogImage: '/thumbnail.jpg',
+      ogImage: '/cover.png',
     },
   },
   rateLimit: {

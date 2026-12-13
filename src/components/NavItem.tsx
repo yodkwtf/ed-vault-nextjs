@@ -53,30 +53,29 @@ const NavItem = ({ isAnyOpen, category, toggleOpen, isOpen }: NavItemProps) => {
               <div className="grid grid-cols-4 gap-x-8 gap-y-10 py-16">
                 <div className="col-span-4 col-start-1 grid grid-cols-3 gap-x-8">
                   {category.featured.map((item) => (
-                    <div
+                    <Link
                       key={item.name}
+                      href={item.href}
+                      onClick={() => toggleOpen()}
                       className="group relative text-base sm:text-sm"
                     >
                       <div className="relative aspect-video overflow-hidden rounded-lg bg-gray-100 group-hover:opacity-75">
                         <Image
                           src={item.imageSrc}
-                          alt="product category image"
+                          alt={item.name}
                           fill
                           className="object-cover object-center"
                         />
                       </div>
 
-                      <Link
-                        href={item.href}
-                        className="mt-6 block font-medium text-gray-900"
-                      >
+                      <span className="mt-6 block font-medium text-gray-900">
                         {item.name}
-                      </Link>
+                      </span>
 
-                      <p aria-hidden="true" className="mt-1">
+                      <p aria-hidden="true" className="mt-1 text-muted-foreground">
                         Shop Now
                       </p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>

@@ -40,3 +40,6 @@ next-env.d.ts
 # product files
 *product_files
 *media
+
+# local one-off scripts and data snapshots (e.g. DB backups)
+/scripts/_*

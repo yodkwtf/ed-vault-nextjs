@@ -7,6 +7,7 @@ import { formatPrice } from '@/lib/utils';
 import { Product, ProductFile, User } from '@/payload-types';
 import { cookies } from 'next/headers';
 import Image from 'next/image';
+import ImageWithFallback from '@/components/ImageWithFallback';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 
@@ -111,7 +112,7 @@ const ThankYouPage = async ({ searchParams }: PageProps) => {
                     <li key={product.id} className="flex space-x-6 py-6">
                       <div className="relative h-24 w-24">
                         {typeof image !== 'string' && image.url && (
-                          <Image
+                          <ImageWithFallback
                             src={image.url}
                             alt="product image"
                             fill
