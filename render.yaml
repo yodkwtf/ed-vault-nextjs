@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ed-vault
+    runtime: node
+    plan: free
+    # The app already builds and runs as a long-lived Node server.
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Render injects PORT automatically; the server reads process.env.PORT.
+      # Set the secrets below in the Render dashboard (sync:false keeps them out
+      # of this file / git).
+      - key: PAYLOAD_SECRET
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+      # Set this to the service's own URL once Render assigns it, e.g.
+      # https://ed-vault.onrender.com - then trigger a redeploy.
+      - key: NEXT_PUBLIC_SERVER_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
